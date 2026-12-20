@@ -1,6 +1,6 @@
 /* Service worker خاص بتطبيق الإدارة — مستقل تمامًا داخل فولدره */
-const VERSION = 'abuali-admin-v1';
-const BUILD = '2026-12-20-aa9';
+const VERSION = 'abuali-admin-v2';
+const BUILD = '2026-12-20-aa11';
 const SHELL = ["./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-admin-192.png", "./icon-admin-512.png", "./app.js", "./admin.js", "./supa.js", "./chatbot.js", "./update.js"];
 const SHELL_PATHS = new Set(SHELL.map((p) => new URL(p, self.location).pathname));
 
