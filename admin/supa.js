@@ -138,6 +138,35 @@ async function supaSyncProducts() {
   return changed;
 }
 
+/* ---------- صور الأقسام (بتتغيّر من لوحة الإدارة) ---------- */
+async function supaFetchCategoryImages() {
+  const rows = await supaCall('/rest/v1/category_images?select=cat,image_url');
+  if (!Array.isArray(rows) || !rows.length) return null;
+  return rows;
+}
+
+/* بيركّب الصور المرفوعة على الأقسام — اللي مفيش له صورة بيفضل على الرسمة الافتراضية */
+function supaApplyCategoryImages(rows) {
+  if (typeof CATEGORIES === 'undefined' || !Array.isArray(rows)) return 0;
+  let n = 0;
+  rows.forEach(function (r) {
+    const c = CATEGORIES.find(function (x) { return x.id === r.cat; });
+    if (c && r.image_url && c.img !== r.image_url) { c.img = r.image_url; n++; }
+  });
+  return n;
+}
+
+async function supaSyncCategoryImages() {
+  const rows = await supaFetchCategoryImages();
+  if (!rows) return false;
+  const n = supaApplyCategoryImages(rows);
+  if (n && typeof route !== 'undefined') {
+    if (route === 'home') renderHome();
+    if (route === 'category') renderCategory();
+  }
+  return n > 0;
+}
+
 /* ---------- الأوردرات ---------- */
 async function supaPlaceOrder(order) {
   const rows = await supaCall('/rest/v1/rpc/place_order', {
@@ -170,13 +199,14 @@ async function supaTrackOrder(code, phone) {
    من غير أي سبينر. وبنعيد المزامنة كل ١٠ ثواني وهي مفتوحة، وفورًا لما يرجع للتطبيق. */
 if (typeof window !== 'undefined' && supaReady()) {
   supaSyncProducts();
+  supaSyncCategoryImages();
   setInterval(function () {
     if (typeof document !== 'undefined' && document.visibilityState === 'visible') supaSyncProducts();
   }, 10000);
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible') supaSyncProducts();
+    if (document.visibilityState === 'visible') { supaSyncProducts(); supaSyncCategoryImages(); }
   });
-  window.addEventListener('focus', function () { supaSyncProducts(); });
+  window.addEventListener('focus', function () { supaSyncProducts(); supaSyncCategoryImages(); });
 }
 
 /* ---------- دخول الأدمن (Supabase Auth) ---------- */
