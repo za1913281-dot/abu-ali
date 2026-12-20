@@ -2,8 +2,8 @@
    مهم: ملفات التطبيق نفسها (app.html/app.js/admin.js/supa.js/chatbot.js) بتتجاب من الشبكة الأول
    والكاش بديل بس لو مفيش نت — عشان أي تحديث يوصل فورًا ومايفضلش الجهاز على بيلد قديم.
 */
-const VERSION = 'abuali-shop-v6';
-const BUILD = '2026-12-20-aa10';
+const VERSION = 'abuali-shop-v7';
+const BUILD = '2026-12-20-aa11';
 const SHELL = ['./app.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './chatbot.js', './admin.js', './supa.js', './app.js', './update.js'];
 const SHELL_PATHS = new Set(SHELL.map((p) => new URL(p, self.location).pathname));
 
