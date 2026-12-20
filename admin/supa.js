@@ -298,7 +298,7 @@ async function supaAdminOrders() {
   if (!Array.isArray(rows)) return null;
   return rows.map((r) => ({
     id: r.id, code: r.code, name: r.customer_name, phone: r.phone, address: r.address,
-    items: r.items || [], total: Number(r.total), status: r.status,
+    items: r.items || [], total: Number(r.total), status: r.status, note: r.note || '',
     driverId: r.driver_id || null, driverName: r.driver_name || null,
     createdAt: Date.parse(r.created_at) || 0, remote: true
   }));
